@@ -5,9 +5,6 @@ Esta es una herramienta experimental integrada directamente en la página para f
 !!! warning "Límites de uso diario"
     Actualmente, el motor de inteligencia artificial funciona bajo un esquema gratuito. Esto significa que hay una **cantidad limitada de peticiones**, por lo que es posible que el servidor devuelva un mensaje de error temporal ante picos de demanda.
 
-!!! success "El futuro del proyecto"
-    Si la herramienta resulta de utilidad, recibe el apoyo esperado y vemos que la adopción aumenta, la idea es mejorar la integración e invertir en una infraestructura sin límites de peticiones.
-
 ---
 <div class="ocr-container" style="border: 1px solid var(--md-default-fg-color--lightest); padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; background-color: var(--md-default-bg-color);">
   
