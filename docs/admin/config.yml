@@ -2,7 +2,7 @@ local_backend: false
 locale: es
 backend:
   name: github
-  repo: ergonotes/HPC-docs
+  repo: tomasccc/HPC-docs
   branch: main
   base_url: https://decap-proxy.tomycaruso.workers.dev
   open_authoring: true
