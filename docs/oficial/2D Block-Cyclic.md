@@ -1,4 +1,4 @@
-La regla **2D Block-Cyclic** (bidimensional por bloques cíclicos) consiste en agrupar los datos en baldosas cuadradas de tamaño $NB \times NB$ y repartirlas por turnos tanto hacia la derecha (columnas) como hacia abajo (filas) sobre una rejilla de procesos $P \times Q$ (se puede consultar un ejemplo de esta rejilla en el inciso de [[¿Qué es HPL?]])
+La regla **2D Block-Cyclic** (bidimensional por bloques cíclicos) consiste en agrupar los datos en baldosas cuadradas de tamaño $NB \times NB$ y repartirlas por turnos tanto hacia la derecha (columnas) como hacia abajo (filas) sobre una rejilla de procesos $P \times Q$ (se puede consultar un ejemplo de esta rejilla en el inciso de [[HPL]])
 
 El criterio interno de **HPL** funciona en tres pasos:
 
