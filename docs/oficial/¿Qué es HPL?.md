@@ -54,8 +54,17 @@ Quedando para cada núcleo sus 4 baldozas o bloques asignados en el almacenamien
     $$\begin{pmatrix} 13 & 14 & 17 & 18 \\ 23 & 24 & 27 & 28 \\ 53 & 54 & 57 & 58 \\ 63 & 64 & 67 & 68 \end{pmatrix}$$
 se sobreentiende la idea para `P2` y `P3`... 
 
-Ese es el reparto que haría el programa sobre dicho ejemplo, y mencioné que se hace de forma cíclica, pero esa descripción no hace mucha justicia al **estándar de oro para álgebra lineal densa en memoria distribuida**, que será detallada en su correspondiente apartado [[2D Block-Cyclic]].
-
-#### **¿Por qué este reparto es óptimo para el ejemplo?**
+Ese es el reparto que haría el programa sobre dicho ejemplo, y mencioné que se hace de forma cíclica, pero esa descripción no hace mucha justicia al **estándar para álgebra lineal densa en memoria distribuida**, que será detallada en su correspondiente apartado [[2D Block-Cyclic]].
+****
+### **¿Por qué este reparto es óptimo para el ejemplo?**
 Cuando HPL resuelve el sistema de ecuaciones (mediante eliminación gaussiana / factorización LU), va despejando incógnitas **desde la esquina superior izquierda hacia la inferior derecha**. Cada franja que ya se resolvió queda "tachada" y no se vuelve a tocar.
+
+Siguiendo el ejemplo descrito, supongamos el programa se encuentra en un punto tal que ya se resolvieron las primeras 4 filas y 4 columnas, restando por resolver las no tachadas en la matriz: 
+
+$$\begin{pmatrix} \cancel{11} & \cancel{12} & \cancel{13} & \cancel{14} & \cancel{15} & \cancel{16} & \cancel{17} & \cancel{18} \\ \cancel{21} & \cancel{22} & \cancel{23} & \cancel{24} & \cancel{25} & \cancel{26} & \cancel{27} & \cancel{28} \\ \cancel{31} & \cancel{32} & \cancel{33} & \cancel{34} & \cancel{35} & \cancel{36} & \cancel{37} & \cancel{38} \\ \cancel{41} & \cancel{42} & \cancel{43} & \cancel{44} & \cancel{45} & \cancel{46} & \cancel{47} & \cancel{48} \\ \cancel{51} & \cancel{52} & \cancel{53} & \cancel{54} & \mathbf{55} & \mathbf{56} & \mathbf{57} & \mathbf{58} \\ \cancel{61} & \cancel{62} & \cancel{63} & \cancel{64} & \mathbf{65} & \mathbf{66} & \mathbf{67} & \mathbf{68} \\ \cancel{71} & \cancel{72} & \cancel{73} & \cancel{74} & \mathbf{75} & \mathbf{76} & \mathbf{77} & \mathbf{78} \\ \cancel{81} & \cancel{82} & \cancel{83} & \cancel{84} & \mathbf{85} & \mathbf{86} & \mathbf{87} & \mathbf{88} \end{pmatrix}$$
+Es precisamente lo que interesa mostrar el **¿Qué habría pasado con un reparto ingenuo (4 cuadrantes grandes, por ejemplo)? :** 
+
+Si le hubiéramos dado toda la esquina superior izquierda (`11..44`) a `P0`, la superior derecha (`15..48`) a `P1`, la inferior izquierda (`51..84`) a `P2` y la inferior derecha (`55..88`) a `P3`, en este punto **`P0`, `P1` y `P2` ya habrían terminado todo su trabajo y estarían al 0 % de uso**, mientras `P3` tendría que resolver solo toda la submatriz `55..88`.
+
+Esta hipotética distribución trae como desventaja el gran **tiempo muerto de espera**, y es que al comenzar la resolución, mientras **`P0`** trabaja intensamente factorizando su cuadrante superior izquierdo (`11..44`), **`P3`** apenas realiza operaciones de actualización marginales y debe esperar a que la eliminación avance hacia su zona.
 
