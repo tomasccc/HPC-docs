@@ -554,6 +554,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2D Block Cyclic
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -570,6 +588,58 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-numerar-los-bloques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Numerar los bloques
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-asignar-cada-bloque-segun-bmod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Asignar cada bloque según \(\bmod\)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-reservar-la-ram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Reservar la RAM
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -866,6 +936,47 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-numerar-los-bloques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Numerar los bloques
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-asignar-cada-bloque-segun-bmod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Asignar cada bloque según \(\bmod\)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-reservar-la-ram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Reservar la RAM
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -886,13 +997,31 @@
 
 
 <h1 id="2d-block-cyclic">2D Block Cyclic<a class="headerlink" href="#2d-block-cyclic" title="Permanent link">&para;</a></h1>
-<p>Vamos a explicarlo de momento en referencia a HPL, y al ejemplo citado en el inciso de <a href="¿Qué es HPL?.md">¿Qué es HPL?</a>.</p>
-<hr />
-<p>La regla <strong>2D Block-Cyclic</strong> (bidimensional por bloques cíclicos) consiste en agrupar los datos en baldosas cuadradas de tamaño <span class="arithmatex">\(NB \times NB\)</span> y repartirlas por turnos tanto hacia la derecha (columnas) como hacia abajo (filas) sobre una rejilla de procesos <span class="arithmatex">\(P \times Q\)</span>.</p>
-<p>El criterio interno de HPL funciona en tres pasos:</p>
-<p><strong>1. Numerar los bloques</strong>
-HPL divide la matriz global de <span class="arithmatex">\(N \times N\)</span> en bloques cuadrados de tamaño <span class="arithmatex">\(NB \times NB\)</span> y les asigna un índice de fila <span class="arithmatex">\(I \in \{0, 1, 2, \dots\}\)</span> y un índice de columna <span class="arithmatex">\(J \in \{0, 1, 2, \dots\}\)</span>. <em>(Si <span class="arithmatex">\(N\)</span> no es múltiplo exacto de <span class="arithmatex">\(NB\)</span>, la última baldosa del borde derecho o inferior simplemente queda más chica con los números sobrantes).</em></p>
-<p><strong>2. Asignar cada bloque según <span class="arithmatex">\(\bmod\)</span></strong></p>
+<p>La regla <strong>2D Block-Cyclic</strong> (bidimensional por bloques cíclicos) consiste en agrupar los datos en baldosas cuadradas de tamaño <span class="arithmatex">\(NB \times NB\)</span> y repartirlas por turnos tanto hacia la derecha (columnas) como hacia abajo (filas) sobre una rejilla de procesos <span class="arithmatex">\(P \times Q\)</span> (se puede consultar un ejemplo de esta rejilla en el inciso de <a href="¿Qué es HPL?.md">¿Qué es HPL?</a>)</p>
+<p>El criterio interno de <strong>HPL</strong> funciona en tres pasos:</p>
+<h4 id="1-numerar-los-bloques"><strong>1. Numerar los bloques</strong><a class="headerlink" href="#1-numerar-los-bloques" title="Permanent link">&para;</a></h4>
+<p>HPL divide la matriz global de <span class="arithmatex">\(N \times N\)</span> en bloques cuadrados de tamaño <span class="arithmatex">\(NB \times NB\)</span> y les asigna un índice de fila <span class="arithmatex">\(I \in \{0, 1, 2, \dots\}\)</span> y un índice de columna <span class="arithmatex">\(J \in \{0, 1, 2, \dots\}\)</span>. <em>(Si <span class="arithmatex">\(N\)</span> no es múltiplo exacto de <span class="arithmatex">\(NB\)</span>, el último bloque del borde derecho o inferior simplemente queda más chica con los números sobrantes).</em></p>
+<h4 id="2-asignar-cada-bloque-segun-bmod"><strong>2. Asignar cada bloque según <span class="arithmatex">\(\bmod\)</span></strong><a class="headerlink" href="#2-asignar-cada-bloque-segun-bmod" title="Permanent link">&para;</a></h4>
+<p>Para saber a qué proceso <span class="arithmatex">\((p, q)\)</span> de la rejilla <span class="arithmatex">\(P \times Q\)</span> pertenece la baldosa <span class="arithmatex">\((I, J)\)</span>, HPL calcula el <strong>resto de la división</strong> (<span class="arithmatex">\(\bmod\)</span>):</p>
+<ul>
+<li>
+<p><strong>Fila de procesos asignada:</strong> <span class="arithmatex">\(p = I \bmod P\)</span></p>
+</li>
+<li>
+<p><strong>Columna de procesos asignada:</strong> <span class="arithmatex">\(q = J \bmod Q\)</span></p>
+</li>
+</ul>
+<p>Por ejemplo, si la configuración resulta ser (<span class="arithmatex">\(N = 20480\)</span>, <span class="arithmatex">\(NB = 256\)</span>, rejilla <span class="arithmatex">\(P = 2 \times Q = 4\)</span>), existen <span class="arithmatex">\(80 \times 80\)</span> baldosas numeradas del <code>0</code> al <code>79</code>. Si HPL quiere ubicar la baldosa <span class="arithmatex">\((I=5, J=6)\)</span>, calcula <span class="arithmatex">\(p = 5 \bmod 2 = 1\)</span> y <span class="arithmatex">\(q = 6 \bmod 4 = 2\)</span>, asignándosela directamente al proceso ubicado en la coordenada <span class="arithmatex">\((1, 2)\)</span> de la rejilla.</p>
+<h4 id="3-reservar-la-ram"><strong>3. Reservar la RAM</strong><a class="headerlink" href="#3-reservar-la-ram" title="Permanent link">&para;</a></h4>
+<p>Una vez definida esa regla de turnos, cada proceso cuenta cuántas filas y columnas le fueron asignadas y reserva únicamente ese espacio en su RAM privada (en el código fuente de HPL esto lo calcula una función llamada <code>HPL_numroc</code>):</p>
+<ul>
+<li>
+<p>Cuando el total de bloques es divisible de forma exacta por <span class="arithmatex">\(P\)</span> y <span class="arithmatex">\(Q\)</span> (como <span class="arithmatex">\(80 / 2 = 40\)</span> filas y <span class="arithmatex">\(80 / 4 = 20\)</span> columnas), todos los procesos reciben exactamente la misma cantidad de memoria.</p>
+</li>
+<li>
+<p>Si el total de bloques no fuera divisible de forma exacta (por ejemplo, si hubiera <span class="arithmatex">\(5\)</span> filas de bloques repartidos entre <span class="arithmatex">\(P = 2\)</span>), los primeros procesos absorben los bloques sobrantes: la fila de procesos <span class="arithmatex">\(p=0\)</span> recibe <span class="arithmatex">\(3\)</span> filas de bloques (índices <code>0, 2, 4</code>) y la fila <span class="arithmatex">\(p=1\)</span> recibe <span class="arithmatex">\(2\)</span> (índices <code>1, 3</code>).</p>
+</li>
+</ul>
 
 
 
@@ -915,7 +1044,7 @@ HPL divide la matriz global de <span class="arithmatex">\(N \times N\)</span> en
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 3, 2026 23:28:27 UTC"><span class="timeago" datetime="2026-12-03T23:28:27+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 3, 2026 23:28:27 UTC">2026-12-03</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 4, 2026 16:55:12 UTC"><span class="timeago" datetime="2026-12-04T16:55:12+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 4, 2026 16:55:12 UTC">2026-12-04</span>
   </span>
 
     
